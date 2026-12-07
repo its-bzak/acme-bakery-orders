@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Your order{% endblock %}
+{% block content %}
+<h1>Thank you, {{ order.name }}</h1>
+<p>Here's your order. We'll call {{ order.phone }} if anything is unavailable, and you pay when you collect.</p>
+
+<table>
+    <thead>
+        <tr><th scope="col">Item</th><th scope="col">How many</th><th scope="col">Price</th></tr>
+    </thead>
+    <tbody>
+        {% for line in order.basket.lines %}
+        <tr>
+            <th scope="row">{{ line.item.name }}</th>
+            <td>{{ line.quantity }}</td>
+            <td>{{ format_price(line.total_cents) }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+    <tfoot>
+        <tr><th scope="row" colspan="2">Total</th><td>{{ format_price(order.basket.total_cents) }}</td></tr>
+    </tfoot>
+</table>
+
+<p><a href="{{ url_for('order_form') }}">Start a new order</a></p>
+{% endblock %}

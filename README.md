@@ -15,8 +15,18 @@ pytest
 
 CI runs them on every push to `main` and on every pull request.
 
+## Try the order form
+
+```bash
+flask --app orders.app run
+```
+
+Then open http://127.0.0.1:5000. Orders aren't stored or paid for yet: the confirmation page shows the order as the shop would receive it, and customers pay when they collect.
+
 ## Layout
 
 - `orders/menu.py`: what can be ordered, with prices in cents, so totals never pick up rounding errors.
 - `orders/basket.py`: the basket: quantities (up to 20 of each item online) and the total.
+- `orders/order.py`: reads an order from the form (name, phone number, items) and says what to fix, in the customer's words.
+- `orders/app.py`: the order form and its confirmation page, with Flask; `orders/templates/` and `orders/static/` hold its pages and styles.
 - `tests/`: pytest tests.

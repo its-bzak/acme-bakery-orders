@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}Order for pickup{% endblock %}
+{% block content %}
+<h1>Order for pickup</h1>
+<p>Choose what you'd like, then leave your name and phone number. You pay when you collect.</p>
+
+{% if problems %}
+<div class="problems" role="alert">
+    <h2>Please check your order</h2>
+    <ul>
+        {% for problem in problems %}
+        <li>{{ problem }}</li>
+        {% endfor %}
+    </ul>
+</div>
+{% endif %}
+
+<form method="post" action="{{ url_for('place_order') }}">
+    <fieldset>
+        <legend>Your order</legend>
+        <table>
+            <thead>
+                <tr><th scope="col">Item</th><th scope="col">Price</th><th scope="col">How many</th></tr>
+            </thead>
+            <tbody>
+                {% for item in menu %}
+                {% set field = quantity_field(item.slug) %}
+                <tr>
+                    <th scope="row"><label for="{{ field }}">{{ item.name }}</label></th>
+                    <td>{{ format_price(item.price_cents) }}</td>
+                    <td><input type="number" id="{{ field }}" name="{{ field }}" min="0" max="{{ max_quantity }}"
+                               inputmode="numeric" value="{{ values.get(field, '') }}"></td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </fieldset>
+
+    <fieldset>
+        <legend>Your details</legend>
+        <label for="name">Name</label>
+        <input id="name" name="name" autocomplete="name" maxlength="{{ name_max_length }}" required
+               value="{{ values.get('name', '') }}">
+        <label for="phone">Phone number</label>
+        <input id="phone" name="phone" type="tel" autocomplete="tel" required
+               value="{{ values.get('phone', '') }}">
+    </fieldset>
+
+    <button type="submit">Send my order</button>
+</form>
+{% endblock %}
