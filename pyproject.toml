@@ -1,0 +1,9 @@
+[project]
+name = "acme-bakery-orders"
+version = "0.1.0"
+description = "Online ordering for Acme Bakery, a fictional bakery (a demo for Portfull)"
+requires-python = ">=3.12"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
