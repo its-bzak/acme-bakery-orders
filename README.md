@@ -18,4 +18,5 @@ CI runs them on every push to `main` and on every pull request.
 ## Layout
 
 - `orders/menu.py`: what can be ordered, with prices in cents, so totals never pick up rounding errors.
+- `orders/basket.py`: the basket: quantities (up to 20 of each item online) and the total.
 - `tests/`: pytest tests.
